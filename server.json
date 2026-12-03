@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.guilleermp/rulo",
+  "title": "rulo · Secret Santa / Amigo invisible",
+  "description": "Create Secret Santa (amigo invisible) draws and get one link to share with the group.",
+  "version": "1.1.0",
+  "websiteUrl": "https://rulooapp.com",
+  "repository": {
+    "url": "https://github.com/guilleermp/rulo-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://rulooapp.com/brand/rulo-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://rulooapp.com/brand/rulo-icon-black.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://rulooapp.com/mcp"
+    }
+  ]
+}
