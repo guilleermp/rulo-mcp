@@ -32,7 +32,7 @@ Then just ask: *"Organize a Secret Santa for Ana, Luis, Marta and me, 25 €, on
 
 | Tool | What it does | Annotations |
 | --- | --- | --- |
-| `check_draw` | Checks a draw without creating it: names, emails, exclusions that still allow a draw, and free-plan limits. Returns a prefilled create link too. | read-only, idempotent, closed world |
+| `check_draw` | Checks a draw without creating it: names, emails, exclusions that still allow a draw, and size limits. Returns a prefilled create link too. | read-only, idempotent, closed world |
 | `create_draw` | Creates the draw and returns the share link, a ready WhatsApp message and the organizer's link. Emails the organizer. | not read-only, not destructive, not idempotent, open world |
 
 With a rulo account connected (see [Sign-in](#sign-in-oauth)), six more tools manage that account's draws:
@@ -55,7 +55,7 @@ With an account, `create_draw` saves the draw to it, and invitations go out stra
 | `organizer_name` | string | Required. |
 | `organizer_email` | string | Required by `create_draw`, optional in `check_draw`. Assistants must ask for it, never guess it. |
 | `organizer_takes_part` | boolean | Default `true`. If true, don't repeat the organizer in `participants`. |
-| `participants` | `{ name, email? }[]` | Everyone else. 3 people or more in total, 20 on the free plan. |
+| `participants` | `{ name, email? }[]` | Everyone else. 3 to 100 people in total. |
 | `event_type` | enum | `amigo_invisible`, `navidad`, `nochevieja`, `reyes`, `cumpleanos`, `otro`. |
 | `draw_name`, `budget`, `note` | string | Optional. |
 | `event_date` | `YYYY-MM-DD` | Optional. |
@@ -67,7 +67,7 @@ With an account, `create_draw` saves the draw to it, and invitations go out stra
 - **Never reveals matches.** No tool returns who gives to whom.
 - **Invitations wait for the organizer.** Nobody proved they own the organizer email, so emails to other participants are held until the organizer confirms from their own inbox. A test never emails third parties.
 - **Managing needs an account.** The email alone creates the draw and the share link. To manage it, connect a rulo account to the assistant, or use the organizer page on rulooapp.com (free account from the button in the email). Deleting, redrawing, exclusions after creation and co-organizers stay on the organizer page.
-- **Limits.** Free plan: 20 people per draw, 3 active draws per organizer, 3 exclusions per person. Bigger draws are created but wait for rulo Premium, paid on rulooapp.com. Rate limits per email, per connection and overall.
+- **Limits.** Every feature is free. A draw has 3 to 100 people and up to 10 exclusions per person. Rate limits per email, per connection and overall.
 
 ## Without the server
 
